@@ -1,0 +1,21 @@
+# title: Selected items that are registers and also knowledge organization systems
+# severity: report
+# why: Wikidata's "register" (Q19386377) is a subclass of "catalog", itself under
+#      KOS (Q6423319). Registers of facts are datasets; registries of codes and
+#      vocabularies may be semantic artifacts. Case-by-case review, so report only.
+PREFIX wd:   <http://www.wikidata.org/entity/>
+PREFIX wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX p:    <http://www.wikidata.org/prop/>
+PREFIX pq:   <http://www.wikidata.org/prop/qualifier/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sac:  <https://github.com/gbergamin/sa-test-cycle/vocab#>
+
+SELECT DISTINCT ?item ?label ?verdict WHERE {
+  ?item sac:selected true .
+  ?item wdt:P31?/wdt:P279* wd:Q19386377 .
+  ?item wdt:P31?/wdt:P279* wd:Q6423319 .
+  OPTIONAL { ?item rdfs:label ?label . FILTER(LANG(?label) = "en") }
+  OPTIONAL { ?item sac:verdict ?verdict }
+}
+ORDER BY ?item

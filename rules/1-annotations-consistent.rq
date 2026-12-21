@@ -1,0 +1,19 @@
+# title: Our annotations are consistent: a "yes" verdict has an artefact category
+# severity: block
+# why: checks our own selection data, not Wikidata. Each row is a violation.
+PREFIX wd:   <http://www.wikidata.org/entity/>
+PREFIX wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX p:    <http://www.wikidata.org/prop/>
+PREFIX pq:   <http://www.wikidata.org/prop/qualifier/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sac:  <https://github.com/gbergamin/sa-test-cycle/vocab#>
+
+SELECT ?item ?label ?verdict ?category WHERE {
+  ?item sac:selected true ;
+        sac:verdict ?verdict ;
+        sac:category ?category .
+  OPTIONAL { ?item rdfs:label ?label . FILTER(LANG(?label) = "en") }
+  FILTER (STRSTARTS(?verdict, "yes") && !CONTAINS(?category, "artefact"))
+}
+ORDER BY ?item

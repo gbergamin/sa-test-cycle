@@ -1,0 +1,5 @@
+pyoxigraph==0.5.14
+rdflib>=7
+pyyaml>=6
+requests>=2.31
+pytest>=8

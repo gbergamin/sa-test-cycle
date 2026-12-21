@@ -1,0 +1,5 @@
+qid,label,declared_class,verdict,category,mixed,note
+Q66890318,Helsinki Term Bank for the Arts and Sciences,thesaurus,yes,artefact,no,
+Q17000999,Australian Organ Donor Register,register,no: register of persons,dataset,no,
+Q3991915,titolario di classificazione,,yes,artefact,no,test case
+Q7211,taxonomy,,borderline: class,artefact,no,test case

@@ -1,0 +1,25 @@
+# title: No entity falls under two members of the same "disjoint union of" (P2738)
+# severity: report
+# why: audit query 16. Many violations are inherited from the upper levels of
+#      Wikidata, so this rule reports and does not block. Deprecated unions are
+#      ignored. Path: at most one "instance of", then any "subclass of".
+PREFIX wd:   <http://www.wikidata.org/entity/>
+PREFIX wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX p:    <http://www.wikidata.org/prop/>
+PREFIX pq:   <http://www.wikidata.org/prop/qualifier/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sac:  <https://github.com/gbergamin/sa-test-cycle/vocab#>
+
+SELECT DISTINCT ?entity ?label ?union ?unionLabel ?member1 ?member1Label ?member2 ?member2Label WHERE {
+  ?union p:P2738 ?st .
+  ?st wikibase:rank ?rank ; pq:P11260 ?member1 , ?member2 .
+  FILTER (?rank != wikibase:DeprecatedRank && STR(?member1) < STR(?member2))
+  ?entity wdt:P31?/wdt:P279* ?member1 .
+  ?entity wdt:P31?/wdt:P279* ?member2 .
+  OPTIONAL { ?entity rdfs:label ?label . FILTER(LANG(?label) = "en") }
+  OPTIONAL { ?union rdfs:label ?unionLabel . FILTER(LANG(?unionLabel) = "en") }
+  OPTIONAL { ?member1 rdfs:label ?member1Label . FILTER(LANG(?member1Label) = "en") }
+  OPTIONAL { ?member2 rdfs:label ?member2Label . FILTER(LANG(?member2Label) = "en") }
+}
+ORDER BY ?entity
