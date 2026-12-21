@@ -1,0 +1,615 @@
+{
+ "Q35120": {
+  "id": "Q35120",
+  "lastrevid": 1000,
+  "labels": {
+   "en": {
+    "language": "en",
+    "value": "entity"
+   }
+  },
+  "descriptions": {},
+  "claims": {}
+ },
+ "Q6502323": {
+  "id": "Q6502323",
+  "lastrevid": 1001,
+  "labels": {
+   "en": {
+    "language": "en",
+    "value": "particular"
+   }
+  },
+  "descriptions": {},
+  "claims": {
+   "P279": [
+    {
+     "id": "Q6502323$P279-0",
+     "rank": "normal",
+     "mainsnak": {
+      "snaktype": "value",
+      "property": "P279",
+      "datavalue": {
+       "value": {
+        "entity-type": "item",
+        "id": "Q35120"
+       }
+      }
+     }
+    }
+   ],
+   "P2738": [
+    {
+     "id": "Q6502323$DU-1",
+     "rank": "normal",
+     "mainsnak": {
+      "snaktype": "value",
+      "property": "P2738",
+      "datavalue": {
+       "value": {
+        "entity-type": "item",
+        "id": "Q23766486"
+       }
+      }
+     },
+     "qualifiers": {
+      "P11260": [
+       {
+        "snaktype": "value",
+        "property": "P11260",
+        "datavalue": {
+         "value": {
+          "entity-type": "item",
+          "id": "Q141183644"
+         }
+        }
+       },
+       {
+        "snaktype": "value",
+        "property": "P11260",
+        "datavalue": {
+         "value": {
+          "entity-type": "item",
+          "id": "Q141642605"
+         }
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "Q141183644": {
+  "id": "Q141183644",
+  "lastrevid": 1002,
+  "labels": {
+   "en": {
+    "language": "en",
+    "value": "concrete particular"
+   }
+  },
+  "descriptions": {},
+  "claims": {
+   "P279": [
+    {
+     "id": "Q141183644$P279-0",
+     "rank": "normal",
+     "mainsnak": {
+      "snaktype": "value",
+      "property": "P279",
+      "datavalue": {
+       "value": {
+        "entity-type": "item",
+        "id": "Q6502323"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "Q141642605": {
+  "id": "Q141642605",
+  "lastrevid": 1003,
+  "labels": {
+   "en": {
+    "language": "en",
+    "value": "non-spatiotemporal abstract particular"
+   }
+  },
+  "descriptions": {},
+  "claims": {
+   "P279": [
+    {
+     "id": "Q141642605$P279-0",
+     "rank": "normal",
+     "mainsnak": {
+      "snaktype": "value",
+      "property": "P279",
+      "datavalue": {
+       "value": {
+        "entity-type": "item",
+        "id": "Q6502323"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "Q3622126": {
+  "id": "Q3622126",
+  "lastrevid": 1004,
+  "labels": {
+   "en": {
+    "language": "en",
+    "value": "conceptual system"
+   }
+  },
+  "descriptions": {},
+  "claims": {
+   "P279": [
+    {
+     "id": "Q3622126$P279-0",
+     "rank": "normal",
+     "mainsnak": {
+      "snaktype": "value",
+      "property": "P279",
+      "datavalue": {
+       "value": {
+        "entity-type": "item",
+        "id": "Q141183644"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "Q6423319": {
+  "id": "Q6423319",
+  "lastrevid": 1005,
+  "labels": {
+   "en": {
+    "language": "en",
+    "value": "knowledge organization system"
+   }
+  },
+  "descriptions": {},
+  "claims": {
+   "P279": [
+    {
+     "id": "Q6423319$P279-0",
+     "rank": "normal",
+     "mainsnak": {
+      "snaktype": "value",
+      "property": "P279",
+      "datavalue": {
+       "value": {
+        "entity-type": "item",
+        "id": "Q3622126"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "Q12775893": {
+  "id": "Q12775893",
+  "lastrevid": 1006,
+  "labels": {
+   "en": {
+    "language": "en",
+    "value": "scheme"
+   }
+  },
+  "descriptions": {},
+  "claims": {
+   "P279": [
+    {
+     "id": "Q12775893$P279-0",
+     "rank": "normal",
+     "mainsnak": {
+      "snaktype": "value",
+      "property": "P279",
+      "datavalue": {
+       "value": {
+        "entity-type": "item",
+        "id": "Q141642605"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "Q5962346": {
+  "id": "Q5962346",
+  "lastrevid": 1007,
+  "labels": {
+   "en": {
+    "language": "en",
+    "value": "classification scheme"
+   }
+  },
+  "descriptions": {},
+  "claims": {
+   "P279": [
+    {
+     "id": "Q5962346$P279-0",
+     "rank": "normal",
+     "mainsnak": {
+      "snaktype": "value",
+      "property": "P279",
+      "datavalue": {
+       "value": {
+        "entity-type": "item",
+        "id": "Q12775893"
+       }
+      }
+     }
+    }
+   ],
+   "P31": [
+    {
+     "id": "Q5962346$P31-0",
+     "rank": "normal",
+     "mainsnak": {
+      "snaktype": "value",
+      "property": "P31",
+      "datavalue": {
+       "value": {
+        "entity-type": "item",
+        "id": "Q141537565"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "Q141537565": {
+  "id": "Q141537565",
+  "lastrevid": 1008,
+  "labels": {
+   "en": {
+    "language": "en",
+    "value": "knowledge organization system concept"
+   }
+  },
+  "descriptions": {},
+  "claims": {}
+ },
+ "Q24249534": {
+  "id": "Q24249534",
+  "lastrevid": 1009,
+  "labels": {
+   "en": {
+    "language": "en",
+    "value": "specialised classification scheme"
+   }
+  },
+  "descriptions": {},
+  "claims": {
+   "P279": [
+    {
+     "id": "Q24249534$P279-0",
+     "rank": "normal",
+     "mainsnak": {
+      "snaktype": "value",
+      "property": "P279",
+      "datavalue": {
+       "value": {
+        "entity-type": "item",
+        "id": "Q5962346"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "Q117283698": {
+  "id": "Q117283698",
+  "lastrevid": 1010,
+  "labels": {
+   "en": {
+    "language": "en",
+    "value": "file classification scheme"
+   }
+  },
+  "descriptions": {},
+  "claims": {
+   "P279": [
+    {
+     "id": "Q117283698$P279-0",
+     "rank": "normal",
+     "mainsnak": {
+      "snaktype": "value",
+      "property": "P279",
+      "datavalue": {
+       "value": {
+        "entity-type": "item",
+        "id": "Q24249534"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "Q3991915": {
+  "id": "Q3991915",
+  "lastrevid": 1011,
+  "labels": {
+   "it": {
+    "language": "it",
+    "value": "titolario di classificazione"
+   }
+  },
+  "descriptions": {},
+  "claims": {}
+ },
+ "Q7211": {
+  "id": "Q7211",
+  "lastrevid": 1012,
+  "labels": {
+   "en": {
+    "language": "en",
+    "value": "taxonomy"
+   }
+  },
+  "descriptions": {},
+  "claims": {
+   "P279": [
+    {
+     "id": "Q7211$P279-0",
+     "rank": "normal",
+     "mainsnak": {
+      "snaktype": "value",
+      "property": "P279",
+      "datavalue": {
+       "value": {
+        "entity-type": "item",
+        "id": "Q6423319"
+       }
+      }
+     }
+    },
+    {
+     "id": "Q7211$P279-1",
+     "rank": "normal",
+     "mainsnak": {
+      "snaktype": "value",
+      "property": "P279",
+      "datavalue": {
+       "value": {
+        "entity-type": "item",
+        "id": "Q5962346"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "Q17152639": {
+  "id": "Q17152639",
+  "lastrevid": 1013,
+  "labels": {
+   "en": {
+    "language": "en",
+    "value": "thesaurus"
+   }
+  },
+  "descriptions": {},
+  "claims": {
+   "P279": [
+    {
+     "id": "Q17152639$P279-0",
+     "rank": "normal",
+     "mainsnak": {
+      "snaktype": "value",
+      "property": "P279",
+      "datavalue": {
+       "value": {
+        "entity-type": "item",
+        "id": "Q6423319"
+       }
+      }
+     }
+    },
+    {
+     "id": "Q17152639$dep",
+     "rank": "deprecated",
+     "mainsnak": {
+      "snaktype": "value",
+      "property": "P279",
+      "datavalue": {
+       "value": {
+        "entity-type": "item",
+        "id": "Q141642605"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "Q2352616": {
+  "id": "Q2352616",
+  "lastrevid": 1014,
+  "labels": {
+   "en": {
+    "language": "en",
+    "value": "catalog"
+   }
+  },
+  "descriptions": {},
+  "claims": {
+   "P279": [
+    {
+     "id": "Q2352616$P279-0",
+     "rank": "normal",
+     "mainsnak": {
+      "snaktype": "value",
+      "property": "P279",
+      "datavalue": {
+       "value": {
+        "entity-type": "item",
+        "id": "Q6423319"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "Q19386377": {
+  "id": "Q19386377",
+  "lastrevid": 1015,
+  "labels": {
+   "en": {
+    "language": "en",
+    "value": "register"
+   }
+  },
+  "descriptions": {},
+  "claims": {
+   "P279": [
+    {
+     "id": "Q19386377$P279-0",
+     "rank": "normal",
+     "mainsnak": {
+      "snaktype": "value",
+      "property": "P279",
+      "datavalue": {
+       "value": {
+        "entity-type": "item",
+        "id": "Q2352616"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "Q92206266": {
+  "id": "Q92206266",
+  "lastrevid": 1016,
+  "labels": {
+   "en": {
+    "language": "en",
+    "value": "health registry"
+   }
+  },
+  "descriptions": {},
+  "claims": {
+   "P279": [
+    {
+     "id": "Q92206266$P279-0",
+     "rank": "normal",
+     "mainsnak": {
+      "snaktype": "value",
+      "property": "P279",
+      "datavalue": {
+       "value": {
+        "entity-type": "item",
+        "id": "Q19386377"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "Q136719929": {
+  "id": "Q136719929",
+  "lastrevid": 1017,
+  "labels": {
+   "en": {
+    "language": "en",
+    "value": "organ donor register"
+   }
+  },
+  "descriptions": {},
+  "claims": {
+   "P279": [
+    {
+     "id": "Q136719929$P279-0",
+     "rank": "normal",
+     "mainsnak": {
+      "snaktype": "value",
+      "property": "P279",
+      "datavalue": {
+       "value": {
+        "entity-type": "item",
+        "id": "Q92206266"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "Q17000999": {
+  "id": "Q17000999",
+  "lastrevid": 1018,
+  "labels": {
+   "en": {
+    "language": "en",
+    "value": "Australian Organ Donor Register"
+   }
+  },
+  "descriptions": {},
+  "claims": {
+   "P31": [
+    {
+     "id": "Q17000999$P31-0",
+     "rank": "normal",
+     "mainsnak": {
+      "snaktype": "value",
+      "property": "P31",
+      "datavalue": {
+       "value": {
+        "entity-type": "item",
+        "id": "Q136719929"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "Q66890318": {
+  "id": "Q66890318",
+  "lastrevid": 1019,
+  "labels": {
+   "en": {
+    "language": "en",
+    "value": "Helsinki Term Bank for the Arts and Sciences"
+   }
+  },
+  "descriptions": {},
+  "claims": {
+   "P31": [
+    {
+     "id": "Q66890318$P31-0",
+     "rank": "normal",
+     "mainsnak": {
+      "snaktype": "value",
+      "property": "P31",
+      "datavalue": {
+       "value": {
+        "entity-type": "item",
+        "id": "Q17152639"
+       }
+      }
+     }
+    }
+   ]
+  }
+ }
+}

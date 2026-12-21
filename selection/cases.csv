@@ -1,0 +1,7 @@
+qid,label,case,note
+Q3991915,titolario di classificazione,titolario,"records classification scheme; isolated on Wikidata (no P31, no P279), checked 2026-12-19"
+Q117283698,file classification scheme,titolario,possible superclass of the titolario
+Q136719929,organ donor register,registers,"reaches KOS through health registry and catalog, checked 2026-12-19"
+Q17000999,Australian Organ Donor Register,registers,instance of organ donor register
+Q19386377,register,registers,subclass of catalog and partially coincident with catalog
+Q123161967,EU INSPIRE Registry,registers,a registry of code lists and vocabularies: possibly a semantic artifact

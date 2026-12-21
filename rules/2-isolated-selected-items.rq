@@ -1,0 +1,20 @@
+# title: Selected items are placed in the hierarchy (instance of or subclass of)
+# severity: block
+# why: an item with neither P31 nor P279 cannot be found by any class-based
+#      query (e.g. Q3991915 titolario di classificazione). Blocking on to-be:
+#      every isolated selected item needs a patch. Each row is a violation.
+PREFIX wd:   <http://www.wikidata.org/entity/>
+PREFIX wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX p:    <http://www.wikidata.org/prop/>
+PREFIX pq:   <http://www.wikidata.org/prop/qualifier/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX sac:  <https://github.com/gbergamin/sa-test-cycle/vocab#>
+
+SELECT ?item ?label WHERE {
+  ?item sac:selected true .
+  FILTER NOT EXISTS { ?item wdt:P31 ?type }
+  FILTER NOT EXISTS { ?item wdt:P279 ?super }
+  OPTIONAL { ?item rdfs:label ?label }
+}
+ORDER BY ?item
