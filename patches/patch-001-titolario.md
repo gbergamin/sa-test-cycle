@@ -8,10 +8,10 @@ date: 2026-12-21
 pinned:                     # checked against each snapshot before applying
   - item: Q3991915
     label: "titolario di classificazione"
-    revision: null          # to be filled in from the first real snapshot
+    revision: 1438280939    # snapshot-2026-12-21
   - item: Q117283698
     label: "file classification scheme"
-    revision: null
+    revision: 1955509179    # snapshot-2026-12-21
 expected_effect:
   rule: 2-isolated-selected-items
   change: -1

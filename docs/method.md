@@ -74,7 +74,9 @@ Pinning makes a change on Wikidata visible. It cannot tell by itself whether an 
 - **P31 between classes (metaclasses, class order) is not exported.** OWL 2 DL cannot reason over it, so those checks stay in SPARQL;
 - P31 of individuals is exported only with `--abox`, which is off by default. With it, one bad typing would make the whole ontology inconsistent instead of reporting unsatisfiable classes.
 
-The reasoner step is report-only: the unsatisfiable classes come from Wikidata's hierarchy. Its findings can be compared with rule 3 (disjoint unions), which checks the same thing in SPARQL, closed-world.
+The reasoner step is report-only: the unsatisfiable classes come from Wikidata's hierarchy. Its findings can be compared with rule 3 (disjoint unions), which checks the same thing in SPARQL. On snapshot-2026-12-21 the two agree exactly: the reasoner finds 48 unsatisfiable classes, and the "as class" part of rule 3 finds the same 48.
+
+Rule 3 keeps two cases apart. *As class*: the superclasses of an entity reach two disjoint members. *As instance*: its own types do. A path that mixes them, a class's own type (P31) together with its superclasses (P279), would confuse the classifier with the classified. Such a path would report, for example, every class that is an instance of a metaclass and also a subclass of *particular*.
 
 ## 6. Where results are kept
 
