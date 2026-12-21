@@ -59,7 +59,7 @@ What is kept where:
 
 ## Notes in OKF
 
-Notes follow the Open Knowledge Format: Markdown with a YAML front matter whose `type` says what the note is (`readme`, `method`, `guide`, `decision`, `case`, `patch`, `log`). [log.md](log.md) records the chronology.
+Notes follow the Open Knowledge Format: Markdown with a YAML front matter whose `type` says what the note is (`readme`, `index`, `method`, `guide`, `decision`, `case`, `selection`, `patch`, `log`). [index.md](index.md) is the entry point; [log.md](log.md) records the chronology.
 
 ## Documentation
 
