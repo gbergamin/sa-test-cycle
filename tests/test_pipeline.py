@@ -81,3 +81,14 @@ def test_owl_export(tmp_path):
     snap, _ = build(tmp_path)
     graph, n_classes, n_unions, n_ind = export(str(snap / "asis.ttl"))
     assert n_unions == 1 and n_ind == 0 and n_classes > 10
+
+
+def test_wrong_qid_is_caught_by_label_rule(tmp_path):
+    """A QID that exists but points to another item (e.g. mistyped, or suggested by an LLM)."""
+    snap, _ = build(tmp_path)
+    sel = tmp_path / "selection.csv"
+    sel.write_text("qid,label\nQ2352616,register\nQ19386377,register\n", encoding="utf-8")
+    run("scripts/run_rules.py", "--asis", str(snap / "asis.ttl"), "--selection", str(sel),
+        "--reports", str(tmp_path / "rep5"))
+    wrong = rows(tmp_path / "rep5" / "rules" / "5-selected-labels-match.as-is.csv")
+    assert [w["item"] for w in wrong] == ["http://www.wikidata.org/entity/Q2352616"]   # that is "catalog"

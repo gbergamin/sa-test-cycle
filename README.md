@@ -68,8 +68,22 @@ Notes follow the Open Knowledge Format: Markdown with a YAML front matter whose 
 - [Decision: a test cycle on files](docs/decisions/2026-12-21-test-cycle-on-files.md)
 - Cases: [the titolario](docs/cases/titolario.md), [registers](docs/cases/registers.md)
 
+## Roles: people and LLM
+
+Being clear about who did what matters for this kind of work.
+
+| Task | Who |
+|---|---|
+| Scripts, workflows, tests, first drafts of the notes | Claude (Anthropic), an LLM, at Giovanni Bergamin's request; reviewed and merged by him through pull requests |
+| Discovery of candidate QIDs | any means, including an LLM with the Wikidata MCP connector; provenance recorded in `selection/` (`source`, `found_by`) |
+| Verdicts and categories of the candidates | drafted by Claude against the working definition; reviewed and signed by a person (`assessed_by`) |
+| Patches: rationale and decision | a person (`author`); an LLM may draft them (`drafted_with`) |
+| Merging, and any edit on Wikidata | people only |
+
+Checks guard the points where an LLM can go wrong. A wrong QID is caught by the snapshot manifest and rule 5. A patch built on outdated references is caught by the pinned revisions, labels and descriptions.
+
 ## Credits
 
-Giovanni Bergamin, for the Wikidata Semantic Artifacts working group (Andrea Rigodanzo, Ben Rode, Steve Hedden). The cycle follows Andrea Rigodanzo's repository and checks plan. Scripts and documentation were written with the assistance of Claude (Anthropic).
+Giovanni Bergamin, for the Wikidata Semantic Artifacts working group (Andrea Rigodanzo, Ben Rode, Steve Hedden). The cycle follows Andrea Rigodanzo's repository and checks plan. Scripts and documentation were written with the assistance of Claude (Anthropic): see *Roles* above.
 
 No license has been chosen yet.

@@ -14,3 +14,6 @@ updated: 2026-12-21
 - First real snapshot (`snapshot-2026-12-21`): 84 selected items, 1,159 entities. First checks: patch-001 applied, titolario no longer isolated in to-be; registers under KOS: 7; reasoner: 48 unsatisfiable classes.
 - Rule 3 corrected: it mixed a class's own type (P31) with its superclasses (P279), and so reported 713 rows on 456 entities. It now separates *as class* (117 rows, 48 entities, the same 48 classes the reasoner finds unsatisfiable) from *as instance* (183 rows, 64 entities). patch-001: revisions pinned from the snapshot.
 - `index.md` added: entry point to all notes.
+
+- Provenance and roles: `source`, `found_by`, `assessed_by` columns in the selection; the principle *discovery by any means (LLMs included), fixation with provenance and checks*; a *Roles: people and LLM* section in the README; `drafted_with` in patches.
+- Rule 5 (block): the recorded label must match a label or alias on Wikidata (catches wrong QIDs). On snapshot-2026-12-21 it found 18 short-form labels from the 2026-12-07 evaluation; replaced by Wikidata labels, short forms kept in `note`. Snapshots now include aliases (`skos:altLabel`).
