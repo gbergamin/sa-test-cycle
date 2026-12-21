@@ -14,6 +14,8 @@ updated: 2026-12-21
 - `candidates-2026-12-07.csv`: the 78 candidates evaluated on 2026-12-07 against the working definition of semantic artifact (2026-12-04). It records the verdict and the category: artifact, dataset, service or infrastructure.
 - `cases.csv`: items studied as cases (the titolario, registers).
 
+Each row records its provenance (`source`, `found_by`, `assessed_by`). QIDs may be discovered by any means, LLMs included; see [Selection](../selection/README.md#discovery-and-fixation) for the safeguards.
+
 The annotations are loaded next to the snapshot with the prefix `sac:` (`https://github.com/gbergamin/sa-test-cycle/vocab#`, provisional). The snapshot says what Wikidata says; the annotations say what we say about it.
 
 ## 2. Snapshot
@@ -22,7 +24,7 @@ The annotations are loaded next to the snapshot with the prefix `sac:` (`https:/
 
 The snapshot (`asis.ttl`) contains:
 - `wdt:P31` and `wdt:P279` truthy values: preferred rank if any, otherwise normal; never deprecated;
-- `rdfs:label` and `schema:description` in English and Italian;
+- `rdfs:label`, `skos:altLabel` (aliases, from 2026-12-21) and `schema:description` in English and Italian;
 - `schema:version`, the revision of each entity;
 - for *disjoint union of* (P2738), the statement node with its rank and its *list item* (P11260) qualifiers, in Wikidata's own RDF form (`p:`, `wds:`, `pq:`, `wikibase:rank`). Audit queries therefore run unchanged;
 - the members of each disjoint union (labels only; their hierarchy is not followed).
@@ -46,7 +48,7 @@ Each rule runs on as-is and on to-be; the summary shows both counts.
 ## 4. Patches
 
 A patch is an OKF note in `patches/` (`type: patch`). It has two parts:
-- the YAML front matter: id, status, author, date, the **pinned** references and the expected effect;
+- the YAML front matter: id, status, author (and `drafted_with` if an LLM drafted it), date, the **pinned** references and the expected effect;
 - the body: the rationale, and the change as the first `sparql` code block, written as a SPARQL Update (`INSERT DATA`, `DELETE DATA`).
 
 Status: `proposed` → `accepted` → `applied` (done on Wikidata), or `rejected`. Every patch except rejected ones is applied to the as-is snapshot to give to-be.

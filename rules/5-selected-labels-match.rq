@@ -1,0 +1,22 @@
+# title: The label recorded in the selection matches the item's label on Wikidata
+# severity: block
+# why: guards against a wrong QID, mistyped by a person or suggested by an LLM:
+#      an existing QID that points to another item. The recorded label must
+#      equal (ignoring case) an English or Italian label or alias in the snapshot.
+#      If Wikidata renamed the item, update the recorded label after checking.
+PREFIX wd:   <http://www.wikidata.org/entity/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX sac:  <https://github.com/gbergamin/sa-test-cycle/vocab#>
+
+SELECT ?item ?recorded (GROUP_CONCAT(DISTINCT ?current; separator=" | ") AS ?labelsInSnapshot) WHERE {
+  ?item sac:selected true ;
+        sac:recordedLabel ?recorded .
+  OPTIONAL { ?item rdfs:label ?current }
+  FILTER NOT EXISTS {
+    ?item rdfs:label|skos:altLabel ?l .
+    FILTER (LCASE(STR(?l)) = LCASE(STR(?recorded)))
+  }
+}
+GROUP BY ?item ?recorded
+ORDER BY ?item

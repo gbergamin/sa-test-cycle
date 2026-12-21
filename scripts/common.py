@@ -10,8 +10,9 @@ from pyoxigraph import DefaultGraph, RdfFormat, Store
 
 SAC = "https://github.com/gbergamin/sa-test-cycle/vocab#"
 WD = "http://www.wikidata.org/entity/"
-FIELDS = {"declared_class": "declaredClass", "verdict": "verdict", "category": "category",
-          "mixed": "mixed", "note": "note", "case": "case"}
+FIELDS = {"label": "recordedLabel", "declared_class": "declaredClass", "verdict": "verdict",
+          "category": "category", "mixed": "mixed", "note": "note", "case": "case",
+          "source": "source", "found_by": "foundBy", "assessed_by": "assessedBy"}
 
 
 def selection_turtle(pattern="selection/*.csv"):

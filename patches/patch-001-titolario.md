@@ -4,6 +4,7 @@ id: patch-001
 title: "titolario di classificazione is a file classification scheme"
 status: proposed            # proposed / accepted / applied (on Wikidata) / rejected
 author: Giovanni Bergamin
+drafted_with: Claude (Anthropic)   # rationale drafted by the LLM, reviewed by the author
 date: 2026-12-21
 pinned:                     # checked against each snapshot before applying
   - item: Q3991915

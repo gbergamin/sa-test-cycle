@@ -10,7 +10,7 @@ upwards until no new class appears. Writes:
 
 What the snapshot contains (see docs/snapshot.md):
   - wdt:P31 and wdt:P279 "truthy" values (best rank, as on the Query Service);
-  - rdfs:label and schema:description in English and Italian;
+  - rdfs:label, skos:altLabel (aliases) and schema:description in English and Italian;
   - schema:version: the revision of each entity when it was fetched;
   - for "disjoint union of" (P2738): the statement node with its rank and its
     "list item" (P11260) qualifiers, in Wikidata's own RDF form
@@ -45,6 +45,7 @@ PREFIXES = """@prefix wd: <http://www.wikidata.org/entity/> .
 @prefix wikibase: <http://wikiba.se/ontology#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix schema: <http://schema.org/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 """
 RANKS = {"preferred": "wikibase:PreferredRank", "normal": "wikibase:NormalRank",
@@ -87,7 +88,7 @@ class Fetcher:
         if self.fixture is not None:
             return {i: self.fixture[i] for i in ids if i in self.fixture}
         params = {"action": "wbgetentities", "ids": "|".join(ids), "format": "json",
-                  "props": "info|labels|descriptions|claims", "languages": "|".join(LANGS),
+                  "props": "info|labels|descriptions|aliases|claims", "languages": "|".join(LANGS),
                   "maxlag": "5"}
         for attempt in range(6):
             r = self.session.get(API, params=params, timeout=60)
@@ -164,6 +165,8 @@ def to_turtle(entities):
         for lang in LANGS:
             if lang in ent.get("labels", {}):
                 lines.append(f"rdfs:label {lit(ent['labels'][lang]['value'])}@{lang}")
+            for alias in ent.get("aliases", {}).get(lang, []):
+                lines.append(f"skos:altLabel {lit(alias['value'])}@{lang}")
             if lang in ent.get("descriptions", {}):
                 lines.append(f"schema:description {lit(ent['descriptions'][lang]['value'])}@{lang}")
         if "lastrevid" in ent:
