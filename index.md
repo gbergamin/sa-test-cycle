@@ -16,7 +16,8 @@ updated: 2026-12-21
 ## Method
 
 - [Method](docs/method.md): what a snapshot contains; rules and severity; patches and pinned references; OWL export choices; where results are kept
-- [Local guide](docs/local-guide.md): the same cycle on your own computer (WSL2, Linux, macOS), with Oxigraph
+- [Local guide](docs/local-guide.md): the same cycle on your own computer (WSL2, Linux, macOS) with `scripts/local.sh`: Oxigraph and ROBOT
+- [Exploration queries](queries/README.md): paths to KOS, why a class is unsatisfiable, the selection, the diff, roles
 
 ## Decisions
 

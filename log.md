@@ -17,3 +17,6 @@ updated: 2026-12-21
 
 - Provenance and roles: `source`, `found_by`, `assessed_by` columns in the selection; the principle *discovery by any means (LLMs included), fixation with provenance and checks*; a *Roles: people and LLM* section in the README; `drafted_with` in patches.
 - Rule 5 (block): the recorded label must match a label or alias on Wikidata (catches wrong QIDs). On snapshot-2026-12-21 it found 18 short-form labels from the 2026-12-07 evaluation; replaced by Wikidata labels, short forms kept in `note`. Snapshots now include aliases (`skos:altLabel`).
+
+**2026-12-28**
+- Local runner `scripts/local.sh` (setup, fetch, check, load, serve, query, all). It runs the whole cycle on your computer with Oxigraph and ROBOT, writes a single report (`reports/summary.md`) and builds three Oxigraph databases (as-is, to-be, both). Six [exploration queries](queries/README.md). Local guide rewritten around it. Tested end to end on snapshot-2026-12-21.

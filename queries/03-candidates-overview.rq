@@ -1,0 +1,17 @@
+# Explore: our selection by category and verdict (yes / borderline / no).
+# Database: asis or tobe (our annotations are loaded in both).
+PREFIX wd:   <http://www.wikidata.org/entity/>
+PREFIX wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX p:    <http://www.wikidata.org/prop/>
+PREFIX pq:   <http://www.wikidata.org/prop/qualifier/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <http://schema.org/>
+PREFIX sac:  <https://github.com/gbergamin/sa-test-cycle/vocab#>
+
+SELECT ?category ?verdict (COUNT(?item) AS ?items) WHERE {
+  ?item sac:selected true ; sac:category ?category ; sac:verdict ?v .
+  BIND (IF(CONTAINS(?v, ":"), STRBEFORE(?v, ":"), ?v) AS ?verdict)
+}
+GROUP BY ?category ?verdict
+ORDER BY DESC(?items)

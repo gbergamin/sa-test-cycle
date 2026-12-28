@@ -1,0 +1,20 @@
+# Explore: every step from an item up to "knowledge organization system" (Q6423319).
+# Change the item in VALUES. Database: asis or tobe.
+PREFIX wd:   <http://www.wikidata.org/entity/>
+PREFIX wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX p:    <http://www.wikidata.org/prop/>
+PREFIX pq:   <http://www.wikidata.org/prop/qualifier/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <http://schema.org/>
+PREFIX sac:  <https://github.com/gbergamin/sa-test-cycle/vocab#>
+
+SELECT ?class ?classLabel ?super ?superLabel WHERE {
+  VALUES ?start { wd:Q17000999 }            # Australian Organ Donor Register
+  ?start wdt:P31?/wdt:P279* ?class .
+  ?class wdt:P279 ?super .
+  ?super wdt:P279* wd:Q6423319 .
+  OPTIONAL { ?class rdfs:label ?classLabel FILTER(LANG(?classLabel) = "en") }
+  OPTIONAL { ?super rdfs:label ?superLabel FILTER(LANG(?superLabel) = "en") }
+}
+ORDER BY ?classLabel
