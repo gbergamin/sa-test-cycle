@@ -38,7 +38,7 @@ No Wikibase instance is involved. Instances use their own P/Q numbering, so the 
 
    The results appear on the run's page (*Summary*), and the full reports can be downloaded as an artifact.
 3. **Propose a change.** Add a patch in `patches/` with a pull request. The checks show its effect before anyone merges it.
-4. **Work locally.** `bash scripts/local.sh setup`, then `bash scripts/local.sh all`, runs the whole cycle on your computer (Oxigraph, ROBOT). `bash scripts/local.sh serve asis` lets you explore the snapshot in the browser. See [docs/local-guide.md](docs/local-guide.md) and the [exploration queries](queries/).
+4. **Work locally.** `bash scripts/local.sh setup`, then `bash scripts/local.sh all`, runs the whole cycle on your computer (Oxigraph, ROBOT). `bash scripts/local.sh serve asis` lets you explore the snapshot in the browser. See [docs/local-guide.md](docs/local-guide.md), the [exploration queries](queries/), and the guided exercises in [docs/manuale-test.md](docs/manuale-test.md) (in Italian).
 
 ## Layout
 

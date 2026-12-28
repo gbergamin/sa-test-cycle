@@ -20,3 +20,4 @@ updated: 2026-12-21
 
 **2026-12-28**
 - Local runner `scripts/local.sh` (setup, fetch, check, load, serve, query, all). It runs the whole cycle on your computer with Oxigraph and ROBOT, writes a single report (`reports/summary.md`) and builds three Oxigraph databases (as-is, to-be, both). Six [exploration queries](queries/README.md). Local guide rewritten around it. Tested end to end on snapshot-2026-12-21.
+- [Manuale per fare i test](docs/manuale-test.md) (Italian): eleven guided exercises with results expected on snapshot-2026-12-21 (report, as-is vs to-be, diff, path to KOS, unsatisfiable classes, a blocking rule that fires, writing a patch, pinned references, a new rule, a new snapshot, proposing a change) and a troubleshooting table. Fix: labels in the diff (one row per change, English or Italian label), in `scripts/diff.py` and `queries/05-diff.rq`.
