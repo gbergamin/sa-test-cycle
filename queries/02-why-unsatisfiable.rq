@@ -1,0 +1,24 @@
+# Explore: why a class can have no instances: which disjoint union it violates,
+# and which two members it reaches. Compare with reports/owl/unsatisfiable-asis.md.
+# Change the class in VALUES (e.g. Q1982918 OPAC, Q33002955 knowledge graph,
+# Q526334 union catalog). Database: asis or tobe.
+PREFIX wd:   <http://www.wikidata.org/entity/>
+PREFIX wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX p:    <http://www.wikidata.org/prop/>
+PREFIX pq:   <http://www.wikidata.org/prop/qualifier/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <http://schema.org/>
+PREFIX sac:  <https://github.com/gbergamin/sa-test-cycle/vocab#>
+
+SELECT ?unionLabel ?member1Label ?member2Label WHERE {
+  VALUES ?class { wd:Q1982918 }              # OPAC
+  ?union p:P2738 ?st .
+  ?st wikibase:rank ?rank ; pq:P11260 ?member1 , ?member2 .
+  FILTER (?rank != wikibase:DeprecatedRank && STR(?member1) < STR(?member2))
+  ?class wdt:P279* ?member1 .
+  ?class wdt:P279* ?member2 .
+  OPTIONAL { ?union rdfs:label ?unionLabel FILTER(LANG(?unionLabel) = "en") }
+  OPTIONAL { ?member1 rdfs:label ?member1Label FILTER(LANG(?member1Label) = "en") }
+  OPTIONAL { ?member2 rdfs:label ?member2Label FILTER(LANG(?member2Label) = "en") }
+}

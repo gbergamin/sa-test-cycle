@@ -1,0 +1,21 @@
+# Explore: each selected item, its classes on Wikidata (instance of) and our category.
+# Database: asis or tobe.
+PREFIX wd:   <http://www.wikidata.org/entity/>
+PREFIX wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX p:    <http://www.wikidata.org/prop/>
+PREFIX pq:   <http://www.wikidata.org/prop/qualifier/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <http://schema.org/>
+PREFIX sac:  <https://github.com/gbergamin/sa-test-cycle/vocab#>
+
+SELECT ?item ?label (GROUP_CONCAT(DISTINCT ?typeLabel; separator=" | ") AS ?classesOnWikidata) ?category WHERE {
+  ?item sac:selected true .
+  OPTIONAL { ?item rdfs:label ?en FILTER(LANG(?en) = "en") }
+  OPTIONAL { ?item rdfs:label ?it FILTER(LANG(?it) = "it") }
+  BIND (COALESCE(?en, ?it) AS ?label)
+  OPTIONAL { ?item wdt:P31 ?type . ?type rdfs:label ?typeLabel FILTER(LANG(?typeLabel) = "en") }
+  OPTIONAL { ?item sac:category ?category }
+}
+GROUP BY ?item ?label ?category
+ORDER BY ?label

@@ -1,0 +1,19 @@
+# Explore: what the patches change. Database: both (named graphs).
+PREFIX wd:   <http://www.wikidata.org/entity/>
+PREFIX wdt:  <http://www.wikidata.org/prop/direct/>
+PREFIX p:    <http://www.wikidata.org/prop/>
+PREFIX pq:   <http://www.wikidata.org/prop/qualifier/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <http://schema.org/>
+PREFIX sac:  <https://github.com/gbergamin/sa-test-cycle/vocab#>
+
+SELECT ?change ?s ?sLabel ?p ?o ?oLabel WHERE {
+  { GRAPH <https://example.org/graph/asis> { ?s ?p ?o }
+    FILTER NOT EXISTS { GRAPH <https://example.org/graph/tobe> { ?s ?p ?o } } BIND("removed" AS ?change) }
+  UNION
+  { GRAPH <https://example.org/graph/tobe> { ?s ?p ?o }
+    FILTER NOT EXISTS { GRAPH <https://example.org/graph/asis> { ?s ?p ?o } } BIND("added" AS ?change) }
+  OPTIONAL { GRAPH <https://example.org/graph/asis> { ?s rdfs:label ?sLabel } }
+  OPTIONAL { GRAPH <https://example.org/graph/asis> { ?o rdfs:label ?oLabel } }
+}

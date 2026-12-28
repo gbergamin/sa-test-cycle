@@ -38,7 +38,7 @@ No Wikibase instance is involved. Instances use their own P/Q numbering, so the 
 
    The results appear on the run's page (*Summary*), and the full reports can be downloaded as an artifact.
 3. **Propose a change.** Add a patch in `patches/` with a pull request. The checks show its effect before anyone merges it.
-4. **Work locally.** The same files and scripts run on your computer with Oxigraph: see [docs/local-guide.md](docs/local-guide.md).
+4. **Work locally.** `bash scripts/local.sh setup`, then `bash scripts/local.sh all`, runs the whole cycle on your computer (Oxigraph, ROBOT). `bash scripts/local.sh serve asis` lets you explore the snapshot in the browser. See [docs/local-guide.md](docs/local-guide.md) and the [exploration queries](queries/).
 
 ## Layout
 
@@ -47,7 +47,8 @@ No Wikibase instance is involved. Instances use their own P/Q numbering, so the 
 | [`selection/`](selection/) | the selected QIDs (CSV) and our annotations on them; criteria |
 | [`rules/`](rules/) | SPARQL rules, one per file; each result row is a violation |
 | [`patches/`](patches/) | proposed changes, one OKF note per patch |
-| [`scripts/`](scripts/) | snapshot, apply patches, run rules, diff, OWL export |
+| [`scripts/`](scripts/) | snapshot, apply patches, run rules, diff, OWL export; `local.sh` for the whole cycle on your computer |
+| [`queries/`](queries/) | exploration queries for Oxigraph (they check nothing) |
 | [`docs/`](docs/) | method, local guide, decisions, cases |
 | [`tests/`](tests/) | offline tests on a small hand-made fixture |
 | [`.github/workflows/`](.github/workflows/) | *snapshot* (by hand) and *checks* (automatic) |
