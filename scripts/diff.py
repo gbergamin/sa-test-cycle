@@ -17,8 +17,12 @@ SELECT ?change ?s ?sLabel ?p ?o ?oLabel WHERE {
   { GRAPH <%(a)s> { ?s ?p ?o } FILTER NOT EXISTS { GRAPH <%(b)s> { ?s ?p ?o } } BIND("removed" AS ?change) }
   UNION
   { GRAPH <%(b)s> { ?s ?p ?o } FILTER NOT EXISTS { GRAPH <%(a)s> { ?s ?p ?o } } BIND("added" AS ?change) }
-  OPTIONAL { GRAPH <%(a)s> { ?s rdfs:label ?sLabel } }
-  OPTIONAL { GRAPH <%(a)s> { ?o rdfs:label ?oLabel } }
+  OPTIONAL { GRAPH <%(a)s> { ?s rdfs:label ?sEn FILTER(LANG(?sEn) = "en") } }
+  OPTIONAL { GRAPH <%(a)s> { ?s rdfs:label ?sIt FILTER(LANG(?sIt) = "it") } }
+  OPTIONAL { GRAPH <%(a)s> { ?o rdfs:label ?oEn FILTER(LANG(?oEn) = "en") } }
+  OPTIONAL { GRAPH <%(a)s> { ?o rdfs:label ?oIt FILTER(LANG(?oIt) = "it") } }
+  BIND (COALESCE(?sEn, ?sIt) AS ?sLabel)
+  BIND (COALESCE(?oEn, ?oIt) AS ?oLabel)
 } ORDER BY ?change ?s""" % {"a": ASIS.value, "b": TOBE.value}
 
 

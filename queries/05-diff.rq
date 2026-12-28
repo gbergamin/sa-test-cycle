@@ -14,6 +14,10 @@ SELECT ?change ?s ?sLabel ?p ?o ?oLabel WHERE {
   UNION
   { GRAPH <https://example.org/graph/tobe> { ?s ?p ?o }
     FILTER NOT EXISTS { GRAPH <https://example.org/graph/asis> { ?s ?p ?o } } BIND("added" AS ?change) }
-  OPTIONAL { GRAPH <https://example.org/graph/asis> { ?s rdfs:label ?sLabel } }
-  OPTIONAL { GRAPH <https://example.org/graph/asis> { ?o rdfs:label ?oLabel } }
+  OPTIONAL { GRAPH <https://example.org/graph/asis> { ?s rdfs:label ?sEn FILTER(LANG(?sEn) = "en") } }
+  OPTIONAL { GRAPH <https://example.org/graph/asis> { ?s rdfs:label ?sIt FILTER(LANG(?sIt) = "it") } }
+  OPTIONAL { GRAPH <https://example.org/graph/asis> { ?o rdfs:label ?oEn FILTER(LANG(?oEn) = "en") } }
+  OPTIONAL { GRAPH <https://example.org/graph/asis> { ?o rdfs:label ?oIt FILTER(LANG(?oIt) = "it") } }
+  BIND (COALESCE(?sEn, ?sIt) AS ?sLabel)
+  BIND (COALESCE(?oEn, ?oIt) AS ?oLabel)
 }

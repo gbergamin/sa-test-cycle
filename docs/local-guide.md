@@ -41,7 +41,7 @@ bash scripts/local.sh serve both     # http://localhost:7880, for comparisons wi
 bash scripts/local.sh query queries/01-path-to-kos.rq asis    # CSV in the terminal
 ```
 
-On WSL2 the pages open in the Windows browser: `localhost` is forwarded. To stop a server, press `Ctrl+C`. Ready-made [exploration queries](../queries/) are in `queries/`.
+On WSL2 the pages open in the Windows browser: `localhost` is forwarded. To stop a server, press `Ctrl+C`. Ready-made [exploration queries](../queries/) are in `queries/`; guided exercises with expected results are in the [Manuale per fare i test](manuale-test.md) (in Italian).
 
 Other commands:
 - `bash scripts/local.sh fetch snapshot-2026-12-21` takes a given snapshot;
